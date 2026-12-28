@@ -1,4 +1,6 @@
+import shutil
 import subprocess
+import sys
 from pathlib import Path
 
 
@@ -38,8 +40,13 @@ def get_stream_url(query: str) -> tuple[str, str, str]:
 
 def stream_song(url: str):
     '''Stream audio using mpv.'''
+    executable = "mpv"
+    if sys.platform == "win32":
+        # Prefer mpv's console launcher so playback keys reach the terminal.
+        executable = shutil.which("mpv.com") or "mpv"
+
     cmd = [
-        "mpv",
+        executable,
         "--video=no",
         "--terminal=yes",
         "--force-window=no",
